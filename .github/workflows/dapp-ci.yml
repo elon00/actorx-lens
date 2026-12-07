@@ -89,6 +89,8 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
           npm test
-      - name: Execute full Python suite
+      - name: Require Python tests when Python dependencies are declared
         if: ${{ hashFiles('requirements.txt') != '' }}
+        # Pytest exit 5 (no collected tests) intentionally blocks a declared Python stack.
+        # Add executable tests together with any new dependency declaration.
         run: python -m pytest -q
